@@ -4,6 +4,11 @@ perse_mujoco_node:
     socket_path: "/tmp/perse_mujoco.sock"
     publish_rate_hz: 100.0
     publish_clock: true
+    depth_camera:
+      enable: true
+      rate_hz: 15.0
+      min_depth: 0.1
+      max_depth: 10.0
 
 perse_mujoco_rerun:
   ros__parameters:

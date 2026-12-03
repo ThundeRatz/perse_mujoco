@@ -100,6 +100,7 @@ add_executable(perse_mujoco_node
   src/lib/ActuatorBridge.cpp
   src/lib/SensorBridge.cpp
   src/lib/SyntheticVision.cpp
+  src/lib/DepthCamera.cpp
   src/lib/MujocoIpcBridge.cpp
 )
 
@@ -137,6 +138,10 @@ ament_target_dependencies(perse_mujoco_node
   tf2
   tf2_ros
   tf2_geometry_msgs
+)
+
+target_link_libraries(perse_mujoco_node
+  glfw
 )
 
 # ------------------------------------------------------------------------------

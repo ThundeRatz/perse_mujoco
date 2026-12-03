@@ -164,9 +164,13 @@ void SyntheticVision::computeDetections(
     double cone_z = cone.z;
 
     if (cone.body_id >= 0) {
-      cone_x = d->xpos[cone.body_id * 3 + 0];
-      cone_y = d->xpos[cone.body_id * 3 + 1];
-      cone_z = d->xpos[cone.body_id * 3 + 2];
+      const double half_h = cone_height_ / 2.0;
+      const mjtNum *cone_mat = &d->xmat[cone.body_id * 9];
+      cone_x = d->xpos[cone.body_id * 3 + 0] + cone_mat[2] * half_h;
+      cone_y = d->xpos[cone.body_id * 3 + 1] + cone_mat[5] * half_h;
+      cone_z = d->xpos[cone.body_id * 3 + 2] + cone_mat[8] * half_h;
+    } else {
+      cone_z += cone_height_ / 2.0;
     }
 
     // Vetor câmera -> cone no mundo

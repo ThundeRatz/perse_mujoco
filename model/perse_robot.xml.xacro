@@ -108,6 +108,7 @@
       <site name="imu_site" pos="0.1285 0 0.02" size="0.01" group="3" rgba="0 0 0 0"/>
       <site name="lidar_site" pos="0.077 0 0.21" size="0.015" group="3" rgba="0 0 0 0"/>
       <site name="camera_site" pos="0.31 0 0.18" size="0.01" group="3" rgba="0 0 0 0"/>
+      <camera name="depth_camera" pos="0.31 0 0.18" xyaxes="0 -1 0 0 0 1" fovy="70"/>
       <site name="inductive_site" pos="0.305 -0.003 0.0086" size="0.01" group="3" rgba="0 0 0 0"/>
 
       <!-- BUMPER MÓVEL (Aletas Deslizantes + Barra Frontal tipo Botão)        -->

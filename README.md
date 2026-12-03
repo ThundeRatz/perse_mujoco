@@ -32,6 +32,7 @@ Pacote de simulação física baseada no **MuJoCo** para o robô **Perse**. Dese
   - Emissão contínua de IMU, encoders de roda (fusão odometria), sensor indutivo de placas e bumper de colisão.
   - LiDAR 2D 360° analítico via raycasting (`mj_ray`).
   - Visão sintética analítica: detecção e projeção 2D de cones com frustum culling e teste de oclusão (`vision_msgs/msg/Detection2DArray`).
+  - Câmera de profundidade (`depth_camera`) renderizada offscreen via OpenGL (`sensor_msgs/msg/Image`, encoding `32FC1`, publicada em `/perse/sensors/camera/depth`).
 - **Visualização Flexível (Desacoplada):**
   - **Headless nativo:** física executada a 500 Hz sem depender de interface gráfica.
   - **Visualizador GLFW Nativo:** janela interativa desacoplada com controles padrão MuJoCo Studio.

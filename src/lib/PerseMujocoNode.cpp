@@ -127,6 +127,7 @@ PerseMujocoNode::PerseMujocoNode() : Node("perse_mujoco_node") {
       std::make_shared<SyntheticVision>(this, m_, mission_points);
   sensor_bridge_ = std::make_unique<SensorBridge>(
       this, m_, synthetic_vision_, actuator_bridge_->getWheelRadius());
+  depth_camera_ = std::make_unique<DepthCamera>(this, m_);
 
   // Conecta reset do IPC ao ActuatorBridge para garantir que alvos de controle
   // sejam zerados
@@ -241,6 +242,7 @@ void PerseMujocoNode::stepSimulation() {
     std::lock_guard<std::mutex> lock(sim_mutex_);
     sensor_bridge_->updateAndPublish(m_, d_, current_stamp, publish_clock_);
     synthetic_vision_->updateAndPublish(m_, d_, current_stamp);
+    depth_camera_->publish(m_, d_);
   }
 }
 

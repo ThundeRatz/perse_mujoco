@@ -59,8 +59,8 @@ private:
 
   double min_detect_dist_{0.2};
   double max_detect_dist_{10.0};
-  double cone_height_{0.3};
-  double cone_width_{0.2};
+  double cone_height_{0.46};
+  double cone_width_{0.34};
 
   rclcpp::Time last_publish_time_{0, 0, RCL_ROS_TIME};
   double publish_rate_hz_{25.0};

@@ -1,6 +1,6 @@
 <launch>
   <arg name="gui" default="true" />
-  <arg name="rerun" default="false" />
+  <arg name="rerun" default="true" />
   <arg name="map_generator" default="true" />
   <arg name="model_path" default="" />
   <arg name="mission_points" default="$(find-pkg-share perse_bringup)/config/mission_points.yaml" />
